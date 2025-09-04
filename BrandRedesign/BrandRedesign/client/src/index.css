@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(222, 84%, 4%);
+  --foreground: hsl(43, 100%, 91%);
+  --card: hsl(215, 28%, 17%);
+  --card-foreground: hsl(43, 100%, 91%);
+  --popover: hsl(215, 28%, 17%);
+  --popover-foreground: hsl(43, 100%, 91%);
+  --primary: hsl(43, 96%, 48%);
+  --primary-foreground: hsl(222, 84%, 4%);
+  --secondary: hsl(158, 64%, 52%);
+  --secondary-foreground: hsl(222, 84%, 4%);
+  --muted: hsl(215, 28%, 17%);
+  --muted-foreground: hsl(43, 72%, 81%);
+  --accent: hsl(158, 64%, 52%);
+  --accent-foreground: hsl(222, 84%, 4%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(43, 100%, 91%);
+  --border: hsl(215, 28%, 17%);
+  --input: hsl(215, 28%, 17%);
+  --ring: hsl(43, 96%, 48%);
+  --radius: 0.75rem;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+.light-mode {
+  --background: hsl(43, 100%, 98%);
+  --foreground: hsl(222, 84%, 8%);
+  --card: hsl(43, 100%, 96%);
+  --card-foreground: hsl(222, 84%, 8%);
+  --popover: hsl(43, 100%, 96%);
+  --popover-foreground: hsl(222, 84%, 8%);
+  --primary: hsl(43, 96%, 48%);
+  --primary-foreground: hsl(43, 100%, 98%);
+  --secondary: hsl(158, 64%, 52%);
+  --secondary-foreground: hsl(43, 100%, 98%);
+  --muted: hsl(43, 72%, 93%);
+  --muted-foreground: hsl(222, 47%, 35%);
+  --accent: hsl(158, 64%, 52%);
+  --accent-foreground: hsl(43, 100%, 98%);
+  --border: hsl(43, 72%, 87%);
+  --input: hsl(43, 72%, 87%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+  }
+
+  .scroll-fade {
+    @apply opacity-0 translate-y-12 transition-all duration-700;
+  }
+
+  .scroll-fade.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
